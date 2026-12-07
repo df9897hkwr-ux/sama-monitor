@@ -1,0 +1,659 @@
+{
+ "_note": "عدّل هذا الملف لإضافة أسماء منسوبي ساما أو كلمات جديدة. كل لغة لها استعلام بحث خاص بها.",
+ "officials": [
+  {
+   "role": "المحافظ",
+   "ar": [
+    "أيمن السياري",
+    "ايمن السياري",
+    "أيمن بن محمد السياري"
+   ],
+   "en": [
+    "Ayman Al-Sayari",
+    "Ayman Alsayari",
+    "Ayman AlSayari"
+   ],
+   "surname_ar": [
+    "السياري"
+   ],
+   "surname_en": [
+    "Alsayari",
+    "Al-Sayari",
+    "AlSayari"
+   ]
+  },
+  {
+   "role": "نائب المحافظ للشؤون التنفيذية",
+   "ar": [
+    "عبدالإله الدحيم",
+    "عبدالاله الدحيم",
+    "عبد الإله الدحيم"
+   ],
+   "en": [
+    "Abdulelah Aldeheem",
+    "Abdulilah Al-Duhaim",
+    "Abdulelah Al-Duhaim",
+    "Abdulelah Al-Dhuhaim"
+   ],
+   "surname_ar": [
+    "الدحيم"
+   ],
+   "surname_en": [
+    "Aldeheem",
+    "Al-Duhaim",
+    "Alduhaim",
+    "Al-Deheem"
+   ]
+  },
+  {
+   "role": "نائب المحافظ للشؤون الفنية",
+   "ar": [
+    "طلال الحمود",
+    "طلال بن فؤاد الحمود"
+   ],
+   "en": [
+    "Talal Al-Humoud",
+    "Talal Alhumoud",
+    "Talal F. Al-Humoud"
+   ],
+   "surname_ar": [
+    "الحمود"
+   ],
+   "surname_en": [
+    "Al-Humoud",
+    "Alhumoud"
+   ]
+  },
+  {
+   "role": "نائب المحافظ للرقابة والتقنية",
+   "ar": [
+    "خالد الظاهر"
+   ],
+   "en": [
+    "Khaled Al-Dhaher",
+    "Khalid Aldhaher",
+    "Khaled Aldhaher"
+   ],
+   "surname_ar": [
+    "الظاهر"
+   ],
+   "surname_en": [
+    "Al-Dhaher",
+    "Aldhaher"
+   ]
+  },
+  {
+   "role": "وكيل المحافظ للاستثمار",
+   "ar": [
+    "ماجد العواد"
+   ],
+   "en": [
+    "Majed Alawad",
+    "Majid Alawwad",
+    "Majed Al-Awad"
+   ],
+   "surname_ar": [
+    "العواد"
+   ],
+   "surname_en": [
+    "Alawwad",
+    "Alawad",
+    "Al-Awad"
+   ]
+  },
+  {
+   "role": "وكيلة المحافظ للابتكار المالي",
+   "ar": [
+    "نورة البكر",
+    "نوره البكر",
+    "نورة بنت محمد البكر"
+   ],
+   "en": [
+    "Noura Albakr",
+    "Nourah Albakr",
+    "Noura Al-Bakr",
+    "Nora Albakr"
+   ],
+   "surname_ar": [
+    "البكر"
+   ],
+   "surname_en": [
+    "Albakr",
+    "Al-Bakr"
+   ]
+  },
+  {
+   "role": "وكيل المحافظ للمصرفية الحكومية والعملة",
+   "ar": [
+    "إبراهيم بن معيوف",
+    "ابراهيم بن معيوف",
+    "إبراهيم بن محمد بن معيوف"
+   ],
+   "en": [
+    "Ibrahim Binmayouf",
+    "Ibrahim Bin Mayouf"
+   ],
+   "surname_ar": [
+    "بن معيوف"
+   ],
+   "surname_en": [
+    "Binmayouf"
+   ]
+  },
+  {
+   "role": "وكيل المحافظ للمدفوعات",
+   "ar": [
+    "عبدالعزيز أبانمي",
+    "عبدالعزيز ابانمي",
+    "عبد العزيز أبانمي"
+   ],
+   "en": [
+    "Abdulaziz Abanmi"
+   ],
+   "surname_ar": [
+    "أبانمي",
+    "ابانمي"
+   ],
+   "surname_en": [
+    "Abanmi"
+   ]
+  }
+ ],
+ "languages": [
+  {
+   "code": "ar",
+   "name": "العربية",
+   "editions": [
+    [
+     "ar",
+     "SA",
+     "SA:ar"
+    ],
+    [
+     "ar",
+     "AE",
+     "AE:ar"
+    ],
+    [
+     "ar",
+     "EG",
+     "EG:ar"
+    ]
+   ],
+   "backfill_chunk_days": 7,
+   "terms": [
+    "ساما",
+    "البنك المركزي السعودي",
+    "مؤسسة النقد العربي السعودي",
+    "محافظ البنك المركزي السعودي",
+    "منسوبي البنك المركزي السعودي"
+   ]
+  },
+  {
+   "code": "en",
+   "name": "English",
+   "editions": [
+    [
+     "en-US",
+     "US",
+     "US:en"
+    ],
+    [
+     "en-GB",
+     "GB",
+     "GB:en"
+    ],
+    [
+     "en-IN",
+     "IN",
+     "IN:en"
+    ]
+   ],
+   "backfill_chunk_days": 7,
+   "terms": [
+    "Saudi Central Bank",
+    "Saudi Arabian Monetary Authority",
+    "SAMA Saudi",
+    "Saudi central bank governor"
+   ]
+  },
+  {
+   "code": "fr",
+   "name": "Français",
+   "editions": [
+    [
+     "fr",
+     "FR",
+     "FR:fr"
+    ]
+   ],
+   "backfill_chunk_days": 31,
+   "terms": [
+    "Banque centrale saoudienne",
+    "banque centrale d'Arabie saoudite",
+    "SAMA saoudienne"
+   ]
+  },
+  {
+   "code": "de",
+   "name": "Deutsch",
+   "editions": [
+    [
+     "de",
+     "DE",
+     "DE:de"
+    ]
+   ],
+   "backfill_chunk_days": 31,
+   "terms": [
+    "saudische Zentralbank",
+    "Zentralbank Saudi-Arabiens"
+   ]
+  },
+  {
+   "code": "es",
+   "name": "Español",
+   "editions": [
+    [
+     "es-419",
+     "US",
+     "US:es-419"
+    ],
+    [
+     "es",
+     "ES",
+     "ES:es"
+    ]
+   ],
+   "backfill_chunk_days": 31,
+   "terms": [
+    "Banco Central de Arabia Saudita",
+    "banco central saudí"
+   ]
+  },
+  {
+   "code": "it",
+   "name": "Italiano",
+   "editions": [
+    [
+     "it",
+     "IT",
+     "IT:it"
+    ]
+   ],
+   "backfill_chunk_days": 31,
+   "terms": [
+    "Banca centrale saudita",
+    "banca centrale dell'Arabia Saudita"
+   ]
+  },
+  {
+   "code": "pt",
+   "name": "Português",
+   "editions": [
+    [
+     "pt-BR",
+     "BR",
+     "BR:pt-419"
+    ]
+   ],
+   "backfill_chunk_days": 31,
+   "terms": [
+    "Banco Central da Arábia Saudita",
+    "banco central saudita"
+   ]
+  },
+  {
+   "code": "tr",
+   "name": "Türkçe",
+   "editions": [
+    [
+     "tr",
+     "TR",
+     "TR:tr"
+    ]
+   ],
+   "backfill_chunk_days": 31,
+   "terms": [
+    "Suudi Arabistan Merkez Bankası",
+    "Suudi Merkez Bankası"
+   ]
+  },
+  {
+   "code": "ru",
+   "name": "Русский",
+   "editions": [
+    [
+     "ru",
+     "RU",
+     "RU:ru"
+    ]
+   ],
+   "backfill_chunk_days": 31,
+   "terms": [
+    "Центральный банк Саудовской Аравии",
+    "ЦБ Саудовской Аравии",
+    "Саудовское агентство денежного обращения"
+   ]
+  },
+  {
+   "code": "zh",
+   "name": "中文",
+   "editions": [
+    [
+     "zh-CN",
+     "CN",
+     "CN:zh-Hans"
+    ],
+    [
+     "zh-TW",
+     "TW",
+     "TW:zh-Hant"
+    ]
+   ],
+   "backfill_chunk_days": 31,
+   "terms": [
+    "沙特央行",
+    "沙特中央银行",
+    "沙特阿拉伯货币局",
+    "沙烏地央行"
+   ]
+  },
+  {
+   "code": "ja",
+   "name": "日本語",
+   "editions": [
+    [
+     "ja",
+     "JP",
+     "JP:ja"
+    ]
+   ],
+   "backfill_chunk_days": 31,
+   "terms": [
+    "サウジ中央銀行",
+    "サウジアラビア中央銀行",
+    "サウジアラビア通貨庁"
+   ]
+  },
+  {
+   "code": "ko",
+   "name": "한국어",
+   "editions": [
+    [
+     "ko",
+     "KR",
+     "KR:ko"
+    ]
+   ],
+   "backfill_chunk_days": 31,
+   "terms": [
+    "사우디 중앙은행",
+    "사우디아라비아 중앙은행"
+   ]
+  },
+  {
+   "code": "fa",
+   "name": "فارسی",
+   "editions": [
+    [
+     "fa",
+     "IR",
+     "IR:fa"
+    ]
+   ],
+   "backfill_chunk_days": 31,
+   "terms": [
+    "بانک مرکزی عربستان"
+   ]
+  },
+  {
+   "code": "ur",
+   "name": "اردو",
+   "editions": [
+    [
+     "ur",
+     "PK",
+     "PK:ur"
+    ]
+   ],
+   "backfill_chunk_days": 31,
+   "terms": [
+    "سعودی مرکزی بینک",
+    "سعودی سینٹرل بینک"
+   ]
+  },
+  {
+   "code": "hi",
+   "name": "हिन्दी",
+   "editions": [
+    [
+     "hi",
+     "IN",
+     "IN:hi"
+    ]
+   ],
+   "backfill_chunk_days": 31,
+   "terms": [
+    "सऊदी केंद्रीय बैंक",
+    "सऊदी सेंट्रल बैंक"
+   ]
+  },
+  {
+   "code": "id",
+   "name": "Bahasa Indonesia",
+   "editions": [
+    [
+     "id",
+     "ID",
+     "ID:id"
+    ]
+   ],
+   "backfill_chunk_days": 31,
+   "terms": [
+    "Bank Sentral Saudi",
+    "bank sentral Arab Saudi"
+   ]
+  },
+  {
+   "code": "ms",
+   "name": "Bahasa Melayu",
+   "editions": [
+    [
+     "ms",
+     "MY",
+     "MY:ms"
+    ]
+   ],
+   "backfill_chunk_days": 31,
+   "terms": [
+    "Bank Pusat Saudi",
+    "bank pusat Arab Saudi"
+   ]
+  },
+  {
+   "code": "nl",
+   "name": "Nederlands",
+   "editions": [
+    [
+     "nl",
+     "NL",
+     "NL:nl"
+    ]
+   ],
+   "backfill_chunk_days": 31,
+   "terms": [
+    "Saoedische centrale bank"
+   ]
+  },
+  {
+   "code": "bn",
+   "name": "বাংলা",
+   "editions": [
+    [
+     "bn",
+     "BD",
+     "BD:bn"
+    ]
+   ],
+   "backfill_chunk_days": 31,
+   "terms": [
+    "সৌদি কেন্দ্রীয় ব্যাংক"
+   ]
+  }
+ ],
+ "gdelt_queries": [
+  "\"Saudi Central Bank\"",
+  "\"Saudi Arabian Monetary Authority\"",
+  "(SAMA Saudi bank)",
+  "\"Ayman Al-Sayari\" OR \"Ayman Alsayari\""
+ ],
+ "ambiguous_terms": {
+  "SAMA": [
+   "saudi",
+   "riyadh",
+   "bank",
+   "central",
+   "monetary",
+   "fintech",
+   "riyal",
+   "banking",
+   "kingdom",
+   "سعود",
+   "البنك",
+   "lender",
+   "loan",
+   "mortgage",
+   "insurance",
+   "licen",
+   "regulat",
+   "payment",
+   "reserve",
+   "deposit",
+   "finance",
+   "financial",
+   "governor"
+  ],
+  "ساما": [
+   "بنك",
+   "بنوك",
+   "مصرف",
+   "نقد",
+   "تمويل",
+   "ريال",
+   "فائد",
+   "ترخيص",
+   "تراخيص",
+   "تعليمات",
+   "قواعد",
+   "لائح",
+   "تأمين",
+   "مدفوعات",
+   "مالي",
+   "محافظ",
+   "مركزي",
+   "سعود",
+   "المملكة",
+   "أصول",
+   "احتياط",
+   "قروض",
+   "ودائع",
+   "رهن",
+   "عملة",
+   "عملات",
+   "إقراض",
+   "سيولة",
+   "فنتك",
+   "تقنية مالية",
+   "غرامة",
+   "مخالف",
+   "الشركات"
+  ]
+ },
+ "exclude_terms": [
+  "ساما المصري",
+  "سما المصري",
+  "Sama El Masry",
+  "Sama Elmasry",
+  "Sama Al Masry",
+  "Sama Mahmoud",
+  "عبد الحليم ساما",
+  "عبدالحليم ساما",
+  "Abdulhalim Sama",
+  "Sama Abdulhamid",
+  "ساما المصرى"
+ ],
+ "min_date": "2026-01-01",
+ "deep_queries": [
+  [
+   "ar",
+   "SA",
+   "SA:ar",
+   "ar",
+   "\"البنك المركزي السعودي\""
+  ],
+  [
+   "ar",
+   "SA",
+   "SA:ar",
+   "ar",
+   "\"المركزي السعودي\""
+  ],
+  [
+   "ar",
+   "SA",
+   "SA:ar",
+   "ar",
+   "ساما"
+  ],
+  [
+   "ar",
+   "SA",
+   "SA:ar",
+   "ar",
+   "\"محافظ البنك المركزي السعودي\" OR السياري"
+  ],
+  [
+   "en-US",
+   "US",
+   "US:en",
+   "en",
+   "\"Saudi Central Bank\" OR \"Saudi Arabia's central bank\""
+  ],
+  [
+   "en-US",
+   "US",
+   "US:en",
+   "en",
+   "SAMA Saudi"
+  ],
+  [
+   "en-US",
+   "US",
+   "US:en",
+   "en",
+   "\"Ayman Alsayari\" OR \"Ayman Al-Sayari\""
+  ]
+ ],
+ "official_context": [
+  "ساما",
+  "البنك المركزي",
+  "المركزي",
+  "محافظ",
+  "وكيل المحافظ",
+  "وكيلة المحافظ",
+  "نائب المحافظ",
+  "نائباً لمحافظ",
+  "نائبا لمحافظ",
+  "SAMA",
+  "central bank",
+  "governor"
+ ],
+ "distinctive_surnames": [
+  "السياري",
+  "Alsayari",
+  "Al-Sayari",
+  "AlSayari",
+  "Aldeheem"
+ ]
+}

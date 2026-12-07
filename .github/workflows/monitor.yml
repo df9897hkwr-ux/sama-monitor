@@ -1,0 +1,31 @@
+name: SAMA news monitor
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # every 30 minutes, around the clock
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: sama-monitor
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Collect new SAMA mentions
+        run: SAMA_DB=/tmp/live.db python monitor.py live --out docs --cache data/checked.json
+      - name: Save results
+        run: |
+          git config user.name "sama-monitor-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs data/checked.json
+          git diff --cached --quiet && exit 0
+          git commit -m "تحديث الأخبار $(date -u +'%Y-%m-%d %H:%M')"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

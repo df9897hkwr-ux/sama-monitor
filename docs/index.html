@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>راصد أخبار ساما</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Outfit:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a newsroom wire desk — calm, factual, the count first.
+   IDEA: a wire-service monitor: a ticker of incoming mentions under a big running tally.
+   PICTURE: the month-by-month volume bars filling the top band, with today's tally beside them.
+   COLOUR and TYPE: sky field, white, deep ink, one orange for "new today"; IBM Plex Sans Arabic + Outfit numerals.
+   LAYOUT: sky band with finding, figures and chart; then filters and the wire list; breakdowns at the end. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8eef6);--mut:light-dark(#5a6b80,#93a3b8);
+--sky:light-dark(#4fb3e8,#123a5c);--skyInk:light-dark(#0c2440,#e8f3fb);--or:#ff7a1a;--line:light-dark(#e3e9f0,#1e3047);--card:light-dark(#f5f9fc,#102033)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+.top{background:var(--sky);color:var(--skyInk)}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.sub{margin:0;opacity:.85;max-width:62ch}
+.num{font-family:Outfit,"IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,56px);margin-top:28px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.fig1 b{display:block;font-size:clamp(30px,4vw,44px);line-height:1}.fig1 span{font-size:14px;opacity:.85}
+.fig1.new b{color:var(--or)}
+.chart{display:flex;align-items:flex-end;gap:6px;height:220px;border-bottom:2px solid currentColor;padding-top:22px}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;cursor:pointer;background:none;border:0;padding:0;color:inherit;font:inherit}
+.col i{display:block;background:var(--skyInk);border-radius:3px 3px 0 0;min-height:2px;transition:opacity .2s}
+.col:hover i,.col:focus-visible i{opacity:.7}.col.on i{background:var(--or)}
+.col em{font-style:normal;font-size:12px;text-align:center;margin-bottom:3px}
+.lbl{display:flex;gap:6px;margin-top:6px}.lbl span{flex:1;text-align:center;font-size:12px;opacity:.85}
+.status{font-size:13px;margin-top:14px;opacity:.85}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input,select,button.b{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input{flex:1 1 260px}input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+button.b{cursor:pointer;background:var(--card)}
+.count{color:var(--mut);font-size:14px;margin:14px 0 4px}
+.wire{list-style:none;margin:0;padding:0}
+.wire li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.when{color:var(--mut);font-size:13px;white-space:nowrap}.when .num{display:block}
+.wire a{color:var(--ink);text-decoration:none;font-weight:500;font-size:17px}.wire a:hover{text-decoration:underline}
+.meta{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:4px}
+.tag{padding:1px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.tag.gov{border-color:var(--or);color:var(--or)}.tag.rev{border-style:dashed}
+.fresh{color:var(--or);font-weight:700}
+.snip{margin:6px 0 0;padding:6px 12px;border-inline-start:3px solid var(--sky);background:var(--card);border-radius:4px;font-size:14px;color:var(--ink)}
+.snip mark{background:none;color:inherit;font-weight:700;text-decoration:underline;text-decoration-color:var(--or);text-underline-offset:3px}
+.empty{padding:40px 0;color:var(--mut);text-align:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+h2{font-size:20px;margin:0 0 12px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.row .bar{height:12px;background:var(--card);border-radius:6px;overflow:hidden}.row .bar i{display:block;height:100%;background:var(--sky)}
+:root[data-theme=dark] .row .bar i{background:#4fb3e8}
+.row .num{text-align:left}
+footer{color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.chart{height:160px}.col em{font-size:10px}.wire li{grid-template-columns:minmax(0,1fr)}.when .num{display:inline;margin-inline-end:8px}}
+@media(prefers-reduced-motion:reduce){.col i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1>راصد أخبار ساما</h1>
+  <p class="sub">كل خبر يذكر البنك المركزي السعودي (ساما) أو محافظه أو منسوبيه، بأكثر من 19 لغة، سواء في العنوان أو في نص الخبر. يتحدّث تلقائياً كل 30 دقيقة.</p>
+  <div class="hero">
+    <div class="figs">
+      <div class="fig1"><b class="num" id="kTotal">…</b><span>خبر منذ بداية 2026</span></div>
+      <div class="fig1 new"><b class="num" id="kToday">…</b><span>خبر خلال آخر 24 ساعة</span></div>
+      <div class="fig1"><b class="num" id="kGov">…</b><span>عن المحافظ</span></div>
+      <div class="fig1"><b class="num" id="kStaff">…</b><span>عن منسوبي ساما</span></div>
+    </div>
+    <div>
+      <div class="chart" id="chart" aria-label="عدد الأخبار شهرياً"></div>
+      <div class="lbl" id="lbl"></div>
+    </div>
+  </div>
+  <p class="status" id="status">جارٍ تحميل الأخبار…</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <div class="filters">
+    <input id="q" type="search" placeholder="ابحث في العناوين أو المصادر" aria-label="بحث">
+    <select id="fCat" aria-label="التصنيف"><option value="">كل التصنيفات</option></select>
+    <select id="fLang" aria-label="اللغة"><option value="">كل اللغات</option></select>
+    <select id="fConf" aria-label="مكان الذكر"><option value="">العنوان ونص الخبر</option><option value="t">مذكورة في العنوان</option><option value="b">مذكورة في نص الخبر فقط</option></select>
+    <select id="fMon" aria-label="الشهر"><option value="">كل الأشهر</option></select>
+    <button class="b" id="reset" type="button">مسح الفلاتر</button>
+  </div>
+  <p class="count" id="count"></p>
+  <ul class="wire" id="wire"></ul>
+  <p style="text-align:center"><button class="b" id="more" type="button" hidden>عرض المزيد</button></p>
+</div></main>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+  <div><h2>حسب اللغة</h2><div id="byLang"></div></div>
+  <div><h2>حسب التصنيف</h2><div id="byCat"></div></div>
+  <div><h2>أكثر المصادر نشراً</h2><div id="bySrc"></div></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  المصادر: Google News بعدة دول لكل لغة، وBing News، وGDELT. «في العنوان»: العنوان يذكر «ساما» أو «البنك المركزي السعودي» أو المحافظ أو أحد منسوبي البنك بالاسم. «في نص الخبر»: الأداة فتحت الخبر وقرأت نصه ووجدت العبارة نفسها فيه، والجملة معروضة تحت الخبر. التواريخ بتوقيت غرينتش.
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('ar-SA');
+const LN={ar:'العربية',en:'الإنجليزية',fr:'الفرنسية',de:'الألمانية',es:'الإسبانية',it:'الإيطالية',pt:'البرتغالية',tr:'التركية',ru:'الروسية',zh:'الصينية',ja:'اليابانية',ko:'الكورية',fa:'الفارسية',ur:'الأردية',hi:'الهندية',id:'الإندونيسية',ms:'الماليزية',nl:'الهولندية',bn:'البنغالية'};
+const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const ln=l=>LN[(l||'').toLowerCase()]||l||'—';
+let D=[],shown=100;
+
+async function load(){
+  const st=$('status');
+  try{
+    const meta=await (await fetch('meta.json',{cache:'no-store'})).json();
+    st.textContent='جارٍ تحميل الأرشيف…';
+    const arch=await (await fetch('archive.json')).json();
+    const days=[];let d=new Date(Date.parse(meta.archive_end+'T00:00:00Z')-3*864e5);const end=new Date(meta.updated.slice(0,10)+'T00:00:00Z');
+    while(d<=end){days.push(d.toISOString().slice(0,10));d=new Date(d.getTime()+864e5)}
+    const parts=await Promise.all(days.map(x=>fetch('days/'+x+'.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[])));
+    const seen=new Set();
+    for(const r of parts.flat().concat(arch)){const k=(r.t||'').replace(/\s+[-–|]\s+[^-–|]{2,60}$/,'').trim();if(!k||seen.has(k))continue;seen.add(k);D.push(r)}
+    D.sort((a,b)=>(b.d||'').localeCompare(a.d||''));
+    st.textContent='آخر تحديث: '+meta.updated+' (غرينتش)';
+  }catch(e){st.textContent='تعذّر تحميل البيانات. أعد تحميل الصفحة.';return}
+  init();
+}
+
+function init(){
+  const now=Date.now(),day=r=>r.d?Date.parse(r.d.replace(' ','T')+'Z'):0;
+  $('kTotal').textContent=fmt(D.length);
+  $('kToday').textContent=fmt(D.filter(r=>now-day(r)<864e5).length);
+  $('kGov').textContent=fmt(D.filter(r=>r.cat==='المحافظ').length);
+  $('kStaff').textContent=fmt(D.filter(r=>r.cat==='منسوبو ساما').length);
+  const cats=[...new Set(D.map(r=>r.cat).filter(Boolean))],langs=[...new Set(D.map(r=>r.l).filter(Boolean))];
+  cats.forEach(c=>$('fCat').add(new Option(c,c)));
+  langs.sort((a,b)=>D.filter(r=>r.l===b).length-D.filter(r=>r.l===a).length).forEach(l=>$('fLang').add(new Option(ln(l),l)));
+  const months=[...new Set(D.map(r=>(r.d||'').slice(0,7)).filter(Boolean))].sort();
+  months.forEach(m=>$('fMon').add(new Option(MN[+m.slice(5)-1]+' '+m.slice(0,4),m)));
+  const cnt={};D.forEach(r=>{const m=(r.d||'').slice(0,7);if(m)cnt[m]=(cnt[m]||0)+1});
+  const mx=Math.max(1,...Object.values(cnt));
+  $('chart').innerHTML=months.map(m=>`<button class="col" type="button" data-m="${esc(m)}" title="${esc(MN[+m.slice(5)-1])}: ${cnt[m]}"><em class="num">${fmt(cnt[m])}</em><i style="height:${cnt[m]/mx*100}%"></i></button>`).join('');
+  $('lbl').innerHTML=months.map(m=>`<span>${esc(MN[+m.slice(5)-1].slice(0,3))}</span>`).join('');
+  $('chart').addEventListener('click',e=>{const b=e.target.closest('.col');if(!b)return;$('fMon').value=$('fMon').value===b.dataset.m?'':b.dataset.m;shown=100;draw()});
+  bars('byLang',D.map(r=>ln(r.l)),8);bars('byCat',D.map(r=>r.cat),6);bars('bySrc',D.map(r=>r.s),8);
+  draw();
+}
+
+function bars(id,vals,n){
+  const c={};vals.forEach(v=>{if(v)c[v]=(c[v]||0)+1});
+  const top=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,n),mx=top.length?top[0][1]:1;
+  $(id).innerHTML=top.map(([k,v])=>`<div class="row"><span>${esc(k)}</span><span class="bar"><i style="width:${v/mx*100}%"></i></span><span class="num">${fmt(v)}</span></div>`).join('');
+}
+
+const HL=/(البنك المركزي السعودي|المركزي السعودي|مؤسسة النقد العربي السعودي|ساما|Saudi Central Bank|Saudi Arabian Monetary Authority|SAMA|السياري|Al-Sayari|Alsayari)/g;
+function hl(x){return esc(x).replace(HL,'<mark>$1</mark>')}
+function draw(){
+  const q=$('q').value.trim().toLowerCase(),c=$('fCat').value,l=$('fLang').value,f=$('fConf').value,m=$('fMon').value;
+  document.querySelectorAll('.col').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  const R=D.filter(r=>(!q||((r.t||'')+' '+(r.s||'')).toLowerCase().includes(q))&&(!c||r.cat===c)&&(!l||r.l===l)&&(!f||(f==='b')===(r.conf==='ذُكر في نص الخبر'))&&(!m||(r.d||'').startsWith(m)));
+  $('count').textContent=fmt(R.length)+' خبر';
+  const now=Date.now();
+  $('wire').innerHTML=R.length?R.slice(0,shown).map(r=>{
+    const t=r.d?Date.parse(r.d.replace(' ','T')+'Z'):0,fresh=now-t<864e5;
+    const cls=r.cat==='المحافظ'||r.cat==='منسوبو ساما'?'gov':r.conf==='يحتاج مراجعة'?'rev':'';
+    return `<li><div class="when"><span class="num">${esc((r.d||'').slice(0,10))}</span><span class="num">${esc((r.d||'').slice(11))}</span>${fresh?' <span class="fresh">جديد</span>':''}</div>
+    <div><a href="${esc(r.u)}" target="_blank" rel="noopener" dir="auto">${esc(r.t)}</a>
+    <div class="meta"><span>${esc(r.s||'')}</span><span>${esc(ln(r.l))}</span><span class="tag ${cls}">${esc(r.cat||'')}</span><span class="tag">${r.conf==='ذُكر في نص الخبر'?'في نص الخبر':'في العنوان'}</span></div>${r.x?`<p class="snip" dir="auto">${hl(r.x)}</p>`:''}</div></div></li>`}).join('')
+    :'<li class="empty">لا توجد أخبار تطابق هذه الفلاتر.</li>';
+  $('more').hidden=R.length<=shown;
+}
+
+['q','fCat','fLang','fConf','fMon'].forEach(i=>$(i).addEventListener('input',()=>{shown=100;draw()}));
+$('more').addEventListener('click',()=>{shown+=100;draw()});
+$('reset').addEventListener('click',()=>{['q','fCat','fLang','fConf','fMon'].forEach(i=>$(i).value='');shown=100;draw()});
+load();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>راصد ساما</title>
+<style>
+:root{--g:#0b5d4b;--bg:#f6f7f5;--line:#e2e5e1;--mut:#667}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:#1c2321}
+header{background:var(--g);color:#fff;padding:18px 24px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.85;font-size:13px}
+main{max-width:1200px;margin:auto;padding:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.k{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}.k b{display:block;font-size:26px;color:var(--g)}.k span{color:var(--mut);font-size:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:14px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:10px}
+.bar{flex:1;background:var(--g);border-radius:4px 4px 0 0;position:relative;min-height:2px;cursor:pointer}
+.bar:hover{opacity:.8}.bar i{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:11px;color:var(--mut);font-style:normal}
+.bar em{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:11px;font-style:normal}
+.f{display:flex;flex-wrap:wrap;gap:8px}.f input,.f select{padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit}.f input{flex:1;min-width:200px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:12px}a{color:#0a4d8c;text-decoration:none}a:hover{text-decoration:underline}
+.t{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;background:#e8f1ee;color:var(--g);white-space:nowrap}
+.t.rev{background:#fff3e0;color:#9a5a00}.t.body{background:#eef0f3;color:#556}
+.n{white-space:nowrap;color:var(--mut);font-size:12px}
+</style></head><body>
+<header><h1>راصد ساما — البنك المركزي السعودي</h1><p>رصد كل ذكر لساما والمحافظ ومنسوبي البنك بكافة اللغات · آخر تحديث: <span id="upd"></span></p></header>
+<main>
+<div class="kpis" id="kpis"></div>
+<div class="card"><b>عدد الأخبار شهرياً</b><div class="bars" id="bars"></div><div style="height:22px"></div></div>
+<div class="card">
+<div class="f">
+<input id="q" placeholder="ابحث في العناوين أو المصادر...">
+<select id="lang"><option value="">كل اللغات</option></select>
+<select id="cat"><option value="">كل التصنيفات</option></select>
+<select id="conf"><option value="">كل درجات الموثوقية</option></select>
+<select id="mon"><option value="">كل الأشهر</option></select>
+</div>
+<p class="n" id="cnt"></p>
+<table><thead><tr><th>التاريخ</th><th>العنوان</th><th>المصدر</th><th>اللغة</th><th>التصنيف</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="n" id="more"></p>
+</div></main>
+<script>
+const D=/*DATA*/[];document.getElementById('upd').textContent='/*UPDATED*/';
+const $=id=>document.getElementById(id),esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uniq=k=>[...new Set(D.map(r=>r[k]).filter(Boolean))].sort();
+uniq('l').forEach(v=>$('lang').add(new Option(v,v)));uniq('cat').forEach(v=>$('cat').add(new Option(v,v)));
+uniq('conf').forEach(v=>$('conf').add(new Option(v,v)));
+const months=[...new Set(D.map(r=>(r.d||'').slice(0,7)).filter(Boolean))].sort();months.forEach(v=>$('mon').add(new Option(v,v)));
+function kpis(){const c=k=>D.filter(r=>r.cat===k).length,today=new Date().toISOString().slice(0,10);
+ const ks=[['إجمالي الأخبار المرصودة',D.length],['أخبار اليوم',D.filter(r=>(r.d||'').startsWith(today)).length],
+ ['عن ساما (المؤسسة)',c('ساما (المؤسسة)')],['عن المحافظ',c('المحافظ')],['عن منسوبي ساما',c('منسوبو ساما')],['عدد اللغات',uniq('l').length]];
+ $('kpis').innerHTML=ks.map(([a,b])=>`<div class="k"><b>${b.toLocaleString('ar-SA')}</b><span>${a}</span></div>`).join('')}
+function bars(){const cnt={};D.forEach(r=>{const m=(r.d||'').slice(0,7);if(m)cnt[m]=(cnt[m]||0)+1});const mx=Math.max(1,...Object.values(cnt));
+ $('bars').innerHTML=months.map(m=>`<div class="bar" title="${m}: ${cnt[m]}" style="height:${cnt[m]/mx*100}%" onclick="$('mon').value='${m}';draw()"><em>${cnt[m]}</em><i>${m.slice(5)}/${m.slice(2,4)}</i></div>`).join('')}
+function draw(){const q=$('q').value.toLowerCase(),l=$('lang').value,c=$('cat').value,f=$('conf').value,m=$('mon').value;
+ const R=D.filter(r=>(!q||(r.t+' '+r.s).toLowerCase().includes(q))&&(!l||r.l===l)&&(!c||r.cat===c)&&(!f||r.conf===f)&&(!m||(r.d||'').startsWith(m)));
+ $('cnt').textContent=`${R.length.toLocaleString('ar-SA')} خبر`;
+ $('rows').innerHTML=R.slice(0,1500).map(r=>`<tr><td class="n">${esc(r.d)}</td><td><a href="${esc(r.u)}" target="_blank" rel="noopener" dir="auto">${esc(r.t)}</a></td><td class="n">${esc(r.s)}</td><td class="n">${esc(r.l)}</td><td><span class="t ${r.conf==='يحتاج مراجعة'?'rev':r.conf==='ورد في النص'?'body':''}">${esc(r.cat)}</span></td></tr>`).join('');
+ $('more').textContent=R.length>1500?'يظهر أول 1500 — استخدم الفلاتر أو ملف Excel للباقي':''}
+['q','lang','cat','conf','mon'].forEach(i=>$(i).addEventListener('input',draw));kpis();bars();draw();
+</script></body></html>
